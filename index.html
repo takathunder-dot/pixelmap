@@ -342,18 +342,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   <div id="tabProj" class="tabpane">
   <div class="jump" id="jump" aria-label="Ir a un apartado"></div>
   <section>
-    <h2><span>1</span>Lienzo de salida</h2>
-    <label class="check" style="margin-bottom:10px"><input type="checkbox" id="oAutoStage">Automático: el lienzo crece y se ajusta a las pantallas</label>
-    <div class="chips" id="stagePresets"></div>
-    <div class="grid2" style="margin-top:10px">
-      <label>Ancho (px)<input id="stW" type="number" min="16" step="1"></label>
-      <label>Alto (px)<input id="stH" type="number" min="16" step="1"></label>
-    </div>
-    <div class="readout" id="stInfo" style="margin-top:10px">—</div>
-  </section>
-
-  <section>
-    <h2><span>2</span>Agregar pantalla</h2>
+    <h2><span>1</span>Agregar pantalla</h2>
     <div class="grid2">
       <label class="full">Módulo / cabinet<select id="panel"></select></label>
       <details id="mDet" class="mdet full" style="grid-column:1/-1"><summary id="mSum">Datos del módulo</summary><div class="grid2">
@@ -383,12 +372,12 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   </section>
 
   <section>
-    <h2><span>3</span>Pantallas <span id="count">(0)</span></h2>
+    <h2><span>2</span>Pantallas <span id="count">(0)</span></h2>
     <div class="list" id="list"></div>
   </section>
 
   <section>
-    <h2><span>4</span>Dibujo</h2>
+    <h2><span>3</span>Dibujo</h2>
     <div class="grid2">
       <label class="check"><input type="checkbox" id="oLabels">Nombre y resolución</label>
       <label class="check"><input type="checkbox" id="oNums">Nº de módulo</label>
@@ -413,7 +402,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   </section>
 
   <section>
-    <h2><span>5</span>Datos y corriente</h2>
+    <h2><span>4</span>Datos y corriente</h2>
     <div class="grid2">
       <label class="full">Píxeles por puerto<input id="oPx" type="number" min="1000" step="1"></label>
       <div class="chips full" id="pxPresets">
@@ -436,7 +425,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   </section>
 
   <section>
-    <h2><span>5b</span>Cuadros eléctricos</h2>
+    <h2><span>5</span>Cuadros eléctricos</h2>
     <div class="grid3">
       <label>Cuadro (A)<input id="bxA" type="number" min="1"></label>
       <label>Circuitos<input id="bxN" type="number" min="1"></label>
@@ -458,6 +447,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
     <div class="row" style="margin-top:10px"><button id="bAddE">+ Añadir electrónica</button></div>
     <p class="hint">Asigna cada pantalla a una electrónica desde su tarjeta en «Pantallas». Con modelo «Automático» se elige el más pequeño que cubre las bocas y los píxeles. El recuadro discontinuo del lienzo es la zona que esa electrónica tiene que recibir: cuanto más juntas estén sus pantallas, menor resolución de entrada. Con varias electrónicas, las bocas se marcan con letra y número: B3 es la electrónica B, boca 3.</p>
   </section>
+
   <section>
     <h2><span>6b</span>Procesadores de señal · escaladores previos <span id="xCount"></span></h2>
     <p class="hint" style="margin-top:0">Escaladores antes de las NovaStar (Magnimage EC40…): qué fuentes reciben y a qué electrónica LED va cada salida, con su resolución.</p>
@@ -467,7 +457,18 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   </section>
 
   <section>
-    <h2><span>7</span>Ficha técnica</h2>
+    <h2><span>7</span>Lienzo de salida</h2>
+    <label class="check" style="margin-bottom:10px"><input type="checkbox" id="oAutoStage">Automático: el lienzo crece y se ajusta a las pantallas</label>
+    <div class="chips" id="stagePresets"></div>
+    <div class="grid2" style="margin-top:10px">
+      <label>Ancho (px)<input id="stW" type="number" min="16" step="1"></label>
+      <label>Alto (px)<input id="stH" type="number" min="16" step="1"></label>
+    </div>
+    <div class="readout" id="stInfo" style="margin-top:10px">—</div>
+  </section>
+
+  <section>
+    <h2><span>8</span>Ficha técnica</h2>
     <div class="grid2">
       <label class="full">Evento / proyecto<input id="mProject" type="text" style="font-family:var(--f-body)" placeholder="Ej. Fiestas del Pilar 2026"></label>
       <label>Lugar<input id="mPlace" type="text" style="font-family:var(--f-body)"></label>
@@ -485,7 +486,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
   </section>
 
   <section>
-    <h2><span>8</span>Test patterns y PNG</h2>
+    <h2><span>9</span>Test pattern y PNG</h2>
     <div id="tpBox" class="tpbox"></div>
     <div class="grid2" style="margin-top:10px">
       <label class="check full"><input type="checkbox" id="xLean">Limpio: con los ajustes de test pattern de arriba</label>
@@ -597,10 +598,10 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 
 <details><summary>Inicio rápido · un proyecto en 8 pasos</summary>
 <ol>
-<li><b>Nuevo</b> (arriba) y pon el nombre del evento en <b>7 · Ficha técnica</b>.</li>
-<li>En <b>2 · Agregar pantalla</b> elige el módulo, escribe columnas × filas (o metros), ponle nombre y pulsa <b>+ Agregar pantalla</b>. Repite por cada pantalla.</li>
+<li><b>Nuevo</b> (arriba) y pon el nombre del evento en <b>8 · Ficha técnica</b>.</li>
+<li>En <b>1 · Agregar pantalla</b> elige el módulo, escribe columnas × filas (o metros), ponle nombre y pulsa <b>+ Agregar pantalla</b>. Repite por cada pantalla.</li>
 <li>Coloca las pantallas en el lienzo arrastrándolas (la primera empieza en 0,0).</li>
-<li>En <b>5 · Datos y corriente</b> elige recorrido, esquina de inicio y redundancia.</li>
+<li>En <b>4 · Datos y corriente</b> elige recorrido, esquina de inicio y redundancia.</li>
 <li>En <b>6 · Electrónicas</b> revisa qué procesador propone y cuántas bocas usa. Añade más electrónicas si hace falta.</li>
 <li>Ajusta casos especiales en la tarjeta de cada pantalla: <i>Cableado de esta pantalla</i>, <i>Mosaico</i> o <i>Pantalla compuesta</i>.</li>
 <li>Revisa abajo la tabla de pantallas y <b>Material y stock</b>.</li>
@@ -609,8 +610,8 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 
 <details><summary>Moverse por los ajustes</summary>
 <ul>
-<li>Haz clic en el título de cualquier apartado (1 · Lienzo, 2 · Agregar pantalla…) para <b>plegarlo o desplegarlo</b>. Se recuerda en este navegador.</li>
-<li>La barra de números de arriba (<b>1 2 3 4 5 6 6b 7 8</b>) te lleva directamente a cada apartado y lo abre. Los que están plegados se ven más apagados.</li>
+<li>Haz clic en el título de cualquier apartado (1 · Agregar pantalla, 2 · Pantallas…) para <b>plegarlo o desplegarlo</b>. Se recuerda en este navegador.</li>
+<li>La barra de números de arriba (<b>1 2 3 4 5 6 6b 7 8 9</b>) te lleva directamente a cada apartado y lo abre. Los que están plegados se ven más apagados.</li>
 <li><b>Plegar</b> cierra todos y <b>Abrir</b> los despliega todos.</li>
 </ul></details>
 
@@ -638,10 +639,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <li><b>Exportar como biblioteca base</b> genera <code>biblioteca.json</code>. Subido junto a la herramienta en GitHub, todos los compañeros ven esos equipos con la etiqueta <b>BASE</b>; lo que cada uno añada se queda solo en su dispositivo.</li>
 </ul></details>
 
-<details><summary>1 · Lienzo de salida</summary>
-<p>El tamaño total del pixel map. Con el lienzo automático crece solo según colocas pantallas y te dice en qué formato estándar cabe (Full HD, 4K…). Si fijas el tamaño a mano, avisa cuando una pantalla se sale.</p></details>
-
-<details><summary>2 · Agregar pantalla</summary>
+<details><summary>1 · Agregar pantalla</summary>
 <ul>
 <li>Al elegir un módulo de la biblioteca se rellenan sus datos. Si cambias algún valor, puedes guardarlo como módulo nuevo.</li>
 <li>Escribe <b>columnas y filas</b> o <b>metros</b> (se redondea al módulo entero).</li>
@@ -649,11 +647,11 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <li>Cada pantalla nueva se coloca a la derecha de la anterior.</li>
 </ul></details>
 
-<details><summary>3 · Pantallas · la tarjeta de cada pantalla</summary>
+<details><summary>2 · Pantallas · la tarjeta de cada pantalla</summary>
 <ul>
 <li>Nombre, <b>módulo</b> (si te equivocaste, cámbialo aquí: se mantienen columnas y filas y se recalcula todo), electrónica, consumo, máximos, peso, conector, columnas, filas y posición X/Y.</li>
 <li>Resumen: resolución, metros, bocas de datos, líneas de corriente y peso por columna (para el rigging).</li>
-<li><b>Notas</b>: cualquier dato específico de esa pantalla (batch, que es de otra empresa, observaciones…). Si escribes <b>batch</b> (o bach, lote) seguido de un nombre —«batch verde», «bach naranja», «lote 2»— el material cuenta los módulos de cada batch por modelo. Sale en el dibujo (se puede ocultar en <b>4 · Dibujo → Notas</b>), en los PNG y en la ficha PDF, en la página de material.</li>
+<li><b>Notas</b>: cualquier dato específico de esa pantalla (batch, que es de otra empresa, observaciones…). Si escribes <b>batch</b> (o bach, lote) seguido de un nombre —«batch verde», «bach naranja», «lote 2»— el material cuenta los módulos de cada batch por modelo. Sale en el dibujo (se puede ocultar en <b>3 · Dibujo → Notas</b>), en los PNG y en la ficha PDF, en la página de material.</li>
 <li><b>Duplicar</b> y <b>eliminar</b> en la cabecera de la tarjeta.</li>
 </ul>
 <h3>Cableado de esta pantalla</h3>
@@ -681,10 +679,10 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <li><b>Llevar a 0,0</b> coloca la selección en el origen; <b>Ajustar vista</b> encaja el zoom.</li>
 <li>Una <b>pantalla compuesta</b> se dibuja como un solo test pattern: mismo color, una sola diagonal, círculo y rótulo para todo el conjunto (resolución total y «10×2 + 10×1»); solo cambia la proporción de los módulos de la franja.</li>
 <li>Un <b>mosaico</b> también se dibuja como un solo test pattern (mismo color, diagonales y círculo de la pantalla entera), pero cada zona conserva su rótulo con su nombre y resolución, porque va a su electrónica.</li>
-<li><b>4 · Dibujo</b>: nombre y resolución, nº de módulo, diagonales, círculo, coordenadas, fondo, patrón y <b>logo</b> sobre cada pantalla.</li>
+<li><b>3 · Dibujo</b>: nombre y resolución, nº de módulo, diagonales, círculo, coordenadas, fondo, patrón y <b>logo</b> sobre cada pantalla.</li>
 </ul></details>
 
-<details><summary>5 · Datos y corriente</summary>
+<details><summary>4 · Datos y corriente</summary>
 <ul>
 <li><b>Píxeles por puerto</b>: 655.360 (8 bit 60 Hz) o 327.680 (10 bit / 120 Hz). Con eso y el máximo del módulo se calcula cuántos módulos caben por boca.</li>
 <li><b>Bocas de datos · carga</b> (debajo de la tabla de pantallas, y en la ficha PDF/Word): una fila por boca con todas las pantallas que pasan por ella y sus módulos («volado derecho 1 (12) + volado derecho 2 (18) + volado derecho 3 (12)»), el total frente al máximo («42 / 60»), los píxeles y el % del puerto. En rojo si se pasa.</li>
@@ -697,7 +695,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <li><b>Dibujar</b>: líneas de datos (P1, P2… con respaldo en el último módulo) o líneas de corriente. El plano de corriente se ve distinto para no confundirlo: damero gris, borde amarillo, rótulo «CORRIENTE» y triángulos con cuadro.circuito.</li>
 </ul></details>
 
-<details><summary>5b · Cuadros eléctricos</summary>
+<details><summary>5 · Cuadros eléctricos</summary>
 <ul>
 <li>Cada línea de corriente es una <b>toma</b> que sale de un circuito de un cuadro. Por defecto, cuadros de <b>32 A con 6 circuitos</b> en trifásico (circuitos 1-2 fase 1, 3-4 fase 2, 5-6 fase 3). Puedes cambiar amperios, circuitos y fases.</li>
 <li>Las tomas se reparten solas en orden (por electrónica y pantalla) y se crean los cuadros necesarios. <b>Repartir automático</b> lo deja como al principio. Con la <b>✕</b> eliminas un cuadro (sus tomas pasan a circuitos libres); los cuadros vacíos que crea la herramienta desaparecen solos y los que añades tú se quedan.</li>
@@ -727,15 +725,18 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <li>En rojo: no cabe en ese procesador, supera la entrada o faltan unidades.</li>
 </ul></details>
 
-<details><summary>7 · Ficha técnica PDF</summary>
+<details><summary>7 · Lienzo de salida</summary>
+<p>El tamaño total del pixel map. Con el lienzo automático crece solo según colocas pantallas y te dice en qué formato estándar cabe (Full HD, 4K…). Si fijas el tamaño a mano, avisa cuando una pantalla se sale.</p></details>
+
+<details><summary>8 · Ficha técnica PDF</summary>
 <p>Rellena evento, lugar, fecha, responsable y versión, y carga el logo de Telesonic (se guarda en el navegador). El PDF incluye portada con resumen, pixel map grande de cada pantalla, plano de datos con la carga de cada boca, plano de corriente, electrónicas, entradas, peso y lista de material.</p></details>
 
 <details><summary>Ficha en Word (.docx)</summary>
 <p>Botón <b>Ficha Word</b> (arriba) o <b>Ficha Word (.docx) editable</b> en el paso 7. Lleva el mismo contenido que el PDF (portada, resumen, pantallas, datos, corriente, material y notas) con todos los textos y tablas editables, y un apartado de <b>Observaciones</b> para añadir lo que quieras. Los dibujos van como imagen. Se abre en Word, Google Docs o LibreOffice. Necesita conexión la primera vez para cargar el generador.</p></details>
 
-<details><summary>8 · Exportar PNG y plantilla de señal</summary>
+<details><summary>9 · Test pattern, PNG y plantilla de señal</summary>
 <ul>
-<li><b>Test pattern PNG</b> (arriba, o en el apartado 8): el test pattern de una pantalla a su resolución nativa, sin cableado ni números. Los ajustes están en el apartado <b>8 · Test patterns y PNG</b>, con vista previa: nombre y resolución, diagonales, círculo y su tamaño en % (100 = toca los bordes), color (el de cada pantalla, uno igual para todas o gris) y fondo (damero, degradado o liso con la rejilla de módulos). Con varias pantallas eliges cuál, unas cuantas o todas (.zip). Se guardan con el proyecto.</li>
+<li><b>Test pattern PNG</b> (arriba, o en el apartado 9): el test pattern de una pantalla a su resolución nativa, sin cableado ni números. Los ajustes están en el apartado <b>9 · Test pattern y PNG</b>, con vista previa: nombre y resolución, diagonales, círculo y su tamaño en % (100 = toca los bordes), color (el de cada pantalla, uno igual para todas o gris) y fondo (damero, degradado o liso con la rejilla de módulos). Con varias pantallas eliges cuál, unas cuantas o todas (.zip). Se guardan con el proyecto.</li>
 <li><b>PNG de cada pantalla (.zip)</b>: un PNG por pantalla a su resolución nativa, con o sin cableado.</li>
 <li><b>Limpio</b>: los PNG de cada pantalla y la plantilla de señal salen como el Test pattern PNG: damero y, según sus opciones, nombre y resolución, diagonales y círculo; sin cableado, números, coordenadas, notas ni logo.</li>
 <li><b>Plantilla de señal</b>: encaja la composición en la señal que te llega (Full HD de una realización, 4K…). Elige qué pantallas (todas, una electrónica o la selección), ajuste y alineación. Te dice qué zona de la señal va a cada pantalla, y lo descargas en PNG o CSV.</li>
@@ -1293,7 +1294,7 @@ function renderElecs(){
         ${x.no60?`<br><span class="warn">⚠ La ${esc(short(x.spec.n))} no admite ${x.sig.w}×${x.sig.h} a 60 Hz${x.spec.i60?` (a 60 Hz como mucho ${x.spec.i60[3]||x.spec.i60[0]}×${x.spec.i60[4]||x.spec.i60[1]}${x.spec.i60[2]<8e6&&x.sig.w>=3840?"; su 4K es a 30 Hz":""})`:""}.${x.alt60.length?` Usa ${x.alt60.map(m=>esc(short(m.n))).join(", ")}.`:""}</span>`:""}
         ${x.overkill?`<br><span class="warnO">⚠ Escalador innecesario: ya le llega la señal a medida. Basta una ${esc(short(x.altNoSc.n))} sin escalador${x.altNoSc.stock?" (la tenéis)":""}.</span>`:""}
         ${x.mirAuto?`<br><span class="warnO">Respaldo de verdad: 2 ${esc(short(x.spec.n))} (principal + espejo): si falla una, queda la otra.${x.sameAlt?` Si vas justo de tiempo de montaje, una ${esc(short(x.sameAlt.n))} con el respaldo en la misma electrónica (Respaldo → En la misma electrónica).`:""}</span>`:""}
-        ${x.scForced?`<br><span class="warnO">${x.scWhy==="ports"?`La zona de ${b.w}×${b.h} sí entra sin escalador, pero ${x.scBig.p<x.ports?`hacen falta ${x.ports} bocas${x.red==="same"?` (${x.main} + ${x.main} respaldo)`:""} y la mayor sin escalador es la ${esc(short(x.scBig.n))} con ${x.scBig.p}`:`son ${fmt(x.px/1e6)} Mpx y la ${esc(short(x.scBig.n))} llega a ${fmt(x.scBig.c/1e6)}`}: por eso sale una con escalador.${x.red==="same"&&x.scBig.p>=x.main&&x.scBig.c>=x.px?` Para tener respaldo: una ${esc(short(x.spec.n))} o 2 ${esc(short(x.scBig.n))}, una como espejo (5 · Redundancia → electrónica espejo; la señal se duplica con un distribuidor, o con el HDMI 220 Pro si llega por fibra).`:""}${x.altMin?` Con las bocas llenas serían ${x.minNeed}: cambia el recorrido (p. ej. por filas) o quita «Repartir por columnas/filas completas» en 5 y entra en una ${esc(short(x.altMin.n))} sin escalador.`:" Otra opción es repartir la pantalla en dos electrónicas sin escalador."}`:`La zona de ${b.w}×${b.h} no cabe en la entrada de ninguna sin escalador: se propone una con escalador. Otra opción es repartir la pantalla en más electrónicas.`}</span>`:""}
+        ${x.scForced?`<br><span class="warnO">${x.scWhy==="ports"?`La zona de ${b.w}×${b.h} sí entra sin escalador, pero ${x.scBig.p<x.ports?`hacen falta ${x.ports} bocas${x.red==="same"?` (${x.main} + ${x.main} respaldo)`:""} y la mayor sin escalador es la ${esc(short(x.scBig.n))} con ${x.scBig.p}`:`son ${fmt(x.px/1e6)} Mpx y la ${esc(short(x.scBig.n))} llega a ${fmt(x.scBig.c/1e6)}`}: por eso sale una con escalador.${x.red==="same"&&x.scBig.p>=x.main&&x.scBig.c>=x.px?` Para tener respaldo: una ${esc(short(x.spec.n))} o 2 ${esc(short(x.scBig.n))}, una como espejo (4 · Redundancia → electrónica espejo; la señal se duplica con un distribuidor, o con el HDMI 220 Pro si llega por fibra).`:""}${x.altMin?` Con las bocas llenas serían ${x.minNeed}: cambia el recorrido (p. ej. por filas) o quita «Repartir por columnas/filas completas» en 4 y entra en una ${esc(short(x.altMin.n))} sin escalador.`:" Otra opción es repartir la pantalla en dos electrónicas sin escalador."}`:`La zona de ${b.w}×${b.h} no cabe en la entrada de ninguna sin escalador: se propone una con escalador. Otra opción es repartir la pantalla en más electrónicas.`}</span>`:""}
         ${x.feed==="std"&&!x.spec.sc?`<br><span class="warn">Le llega señal estándar (16:9) y esta electrónica no escala: hace falta una con escalador.</span>`:""}
         ${x.over?`<br><span class="warn">No cabe en una ${esc(short(x.spec.n))}: reparte pantallas en otra electrónica.</span>`:""}
         ${(()=>{const C=cablePlan().el.get(E.id);if(!C)return"";return `<br>Cableado${x.atC?" (en control)":""}: ${C.sftp.length?"S/FTP "+esc(C.sftp.join(" · ")):"—"}`+cnt(C.link).map(l=>`<br>Enlace: ${esc(l)}`).join("")+
@@ -1529,10 +1530,10 @@ const W=s=>s.rx*s.cols, H=s=>s.ry*s.rows;
 
 
 /* ---------- apartados plegables e índice ---------- */
-let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem("pixelmap-fold")||"[]"))}catch(e){}
+let FOLD=new Set();try{FOLD=new Set(JSON.parse(localStorage.getItem("pixelmap-fold2")||"[]"))}catch(e){}
 const secKey=sec=>{const sp=sec.querySelector(":scope>h2:first-child>span");return sp?sp.textContent.trim():""};
 const projSecs=()=>[...document.querySelectorAll("#tabProj>section")].filter(secKey);
-function saveFold(){try{localStorage.setItem("pixelmap-fold",JSON.stringify([...FOLD]))}catch(e){}}
+function saveFold(){try{localStorage.setItem("pixelmap-fold2",JSON.stringify([...FOLD]))}catch(e){}}
 function applyFold(){projSecs().forEach(s=>s.classList.toggle("collapsed",FOLD.has(secKey(s))));
   const J=$("jump");if(!J)return;J.querySelectorAll("button[data-j]").forEach(b=>b.classList.toggle("off",FOLD.has(b.dataset.j)))}
 function openSec(k){if(FOLD.delete(k)){saveFold();applyFold()}}
@@ -2779,7 +2780,7 @@ const isLean=()=>{const el=document.getElementById("xLean");return !!(el&&el.che
 const tpOpts=()=>Object.assign({txt:true,diag:true,circ:true,pct:100,col:"",pat:""},S.opts.tp||{});
 const TPPAT=[["","Como en el dibujo"],["checker","Damero"],["grad","Degradado"],["solid","Liso (con la rejilla de módulos)"]];
 function tpSet(k,v){S.opts.tp=tpOpts();S.opts.tp[k]=k==="pct"?Math.min(100,Math.max(5,+v||100)):v;save()}
-// ajustes de test pattern en el apartado 8, con vista previa de una pantalla
+// ajustes de test pattern en el apartado 9, con vista previa de una pantalla
 function renderTpBox(){const el=$("tpBox");if(!el)return;const T=tpOpts();
   el.innerHTML=`<div class="tpo2"><label class="check"><input type="checkbox" data-tp="txt"${T.txt?" checked":""}> Nombre y resolución</label><label class="check"><input type="checkbox" data-tp="diag"${T.diag?" checked":""}> Diagonales</label><label class="check"><input type="checkbox" data-tp="circ"${T.circ?" checked":""}> Círculo</label></div>
     <div class="grid2"><label>Tamaño del círculo · ${T.pct} %<input type="range" min="5" max="100" step="5" data-tp="pct" value="${T.pct}"${T.circ?"":" disabled"}></label>
