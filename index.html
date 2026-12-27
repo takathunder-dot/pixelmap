@@ -475,6 +475,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
       <label>Fecha<input id="mDate" type="date"></label>
       <label>Responsable técnico<input id="mResp" type="text" style="font-family:var(--f-body)"></label>
       <label>Versión<input id="mVer" type="text" style="font-family:var(--f-body)" placeholder="v1"></label>
+      <label class="full">Anexo · información importante del montaje<textarea id="mAnnex" rows="4" style="font-family:var(--f-body)" placeholder="Lo especial de este montaje, para que lo vea quien lo prepare y lo monte. Ej.: Pantalla mixta Digiled + Yestech: cargar a cada parte su archivo de colorimetría (LED working → DIGILED mrv410 MIB 5153.rcfgx para la Digiled y YESTECH 20181004 A4S MIB5252.rcfgx para la Yestech)."></textarea></label>
       <div class="full logobox">
         <div class="row" style="align-items:center"><img id="docLogoPrev" alt="Logo de la ficha" hidden style="height:34px;max-width:140px;object-fit:contain"><button id="bDocLogo">Logo de Telesonic para la ficha</button><button id="bDocLogoDel" class="ghost danger" hidden>Quitar</button></div>
         <input id="docLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
@@ -730,6 +731,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <p>El tamaño total del pixel map. Con el lienzo automático crece solo según colocas pantallas y te dice en qué formato estándar cabe (Full HD, 4K…). Si fijas el tamaño a mano, avisa cuando una pantalla se sale.</p></details>
 
 <details><summary>8 · Ficha técnica PDF</summary>
+<p><b>Anexo · información importante del montaje</b>: escribe aquí lo especial de cada montaje e instrucciones concretas (archivos de colorimetría que hay que cargar, orden de montaje, lo que pida el cliente…). Si tiene texto, la portada de la ficha avisa en rojo y la página 2 es el anexo, en un recuadro destacado; también sale en la ficha Word y al final del Excel de almacén. Se guarda con el proyecto.</p>
 <p>Rellena evento, lugar, fecha, responsable y versión, y carga el logo de Telesonic (se guarda en el navegador). El PDF incluye portada con resumen, pixel map grande de cada pantalla, plano de datos con la carga de cada boca, plano de corriente, electrónicas, entradas, peso y lista de material.</p></details>
 
 <details><summary>Ficha en Word (.docx)</summary>
@@ -1743,7 +1745,7 @@ function initForm(){
   $("pxPresets").onclick=e=>{const b=e.target.closest("button");if(!b)return;o.pxPort=+b.dataset.v;syncOpts();commit();preview()};
   $("oDir").onchange=()=>{o.dir=$("oDir").value;commit()};$("oZig").onchange=()=>{o.zig=$("oZig").value;commit()};$("oPowF").onchange=()=>{o.powMode=$("oPowF").value;delete o.powFollow;commit()};$("oRed").onchange=()=>{o.red=$("oRed").value;commit()};$("oView").onchange=()=>{o.view=$("oView").value;commit()};$("oStart").onchange=()=>{o.start=$("oStart").value;commit()};
   $("oWire").onchange=()=>{o.wiring=$("oWire").value;commit()};
-  [["mProject","project"],["mPlace","place"],["mDate","date"],["mResp","resp"],["mVer","ver"]].forEach(([id,k])=>{$(id).oninput=()=>{S.meta[k]=$(id).value;save()}});
+  [["mProject","project"],["mPlace","place"],["mDate","date"],["mResp","resp"],["mVer","ver"],["mAnnex","annex"]].forEach(([id,k])=>{$(id).oninput=()=>{S.meta[k]=$(id).value;save()}});
   $("bPdf").onclick=$("bPdf2").onclick=exportPdf;$("bXlsx").onclick=$("bXlsx2").onclick=exportXlsx;$("bDocx").onclick=$("bDocx2").onclick=exportDocx;
   $("bDocLogo").onclick=()=>$("docLogoFile").click();
   $("docLogoFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const url=URL.createObjectURL(f),im=new Image();
@@ -2639,6 +2641,7 @@ async function exportXlsxRaw(){if(!S.screens.length){toast("No hay pantallas.");
   const H=["✓","Elemento","Cantidad","En almacén","Estado","Para"],hr=head.length;
   const rows=tot.map(([n,q,inv,w])=>{const s=invState(n,q,inv);return["☐",n,q===null?"____":q,s.have==null?"":s.have,s.txt,w||""]});
   const PW=projWarns(),w0=hr+1+rows.length;if(PW.length){rows.push([]);rows.push(["","AVISOS"]);PW.forEach(w=>rows.push(["⚠",w]))}
+  {const ax=(S.meta.annex||"").trim();if(ax){rows.push([]);rows.push(["","ANEXO · INFORMACIÓN IMPORTANTE DEL MONTAJE"]);ax.split(/\n/).filter(l=>l.trim()).forEach(l=>rows.push(["!",l]))}}
   const st1=(ri,ci,c)=>ri===0?2:ri===hr?1:ri<hr?7:ri>w0&&ci<=1?3:ci===0?5:ci===2?6:ci===4?(/^FALTAN/.test(String(c))?3:String(c)==="OK"?4:0):0;
   const R=S.screens.map(prepScreen).filter(Boolean),sc=[["Pantalla","Montaje","Elemento","Cantidad","Detalle"]];
   R.forEach(r=>r.items.forEach(i=>sc.push([r.P.g.map(x=>x.name).join(" + "),MOUNT[r.mount]||"",i.n,i.q===null?"____":i.q,i.d||""])));
@@ -2904,6 +2907,13 @@ async function exportPdfRaw(){
     doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);doc.text(k.toUpperCase(),x+5,y+7);doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...NAVY);doc.text(v,x+5,y+15)});
   doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(...GREY);
   doc.text("Valores teóricos calculados con el consumo máximo de ficha y la capacidad nominal del procesador. Verificar con la documentación del fabricante antes del montaje.",24,192);
+  const annex=(m.annex||"").trim();
+  if(annex){doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(198,40,40);doc.text("IMPORTANTE: este montaje tiene información especial · ver ANEXO en la página siguiente",24,198);
+    // --- anexo: información importante del montaje (escrita por el equipo) ---
+    doc.addPage();head("ANEXO · INFORMACIÓN IMPORTANTE DEL MONTAJE");
+    doc.setFont("helvetica","normal");doc.setFontSize(12);const L=doc.splitTextToSize(String(annex).replace(/→/g,">"),PW-2*MG-16),lh=5.6,bh=Math.min(PH-40,L.length*lh+14);
+    doc.setFillColor(255,244,229);doc.setDrawColor(217,119,6);doc.setLineWidth(.6);doc.roundedRect(MG,26,PW-2*MG,bh,2,2,"FD");doc.setFillColor(217,119,6);doc.rect(MG,26,2.2,bh,"F");
+    doc.setTextColor(20,20,20);let ay=26+10;L.forEach(line=>{if(ay>PH-18){doc.addPage();head("ANEXO · INFORMACIÓN IMPORTANTE DEL MONTAJE");ay=30}doc.text(line,MG+8,ay);ay+=lh});doc.setLineWidth(.2)}
 
   // --- página 1: resumen ---
   doc.addPage();head("FICHA TÉCNICA · PANTALLAS LED");
@@ -3045,6 +3055,7 @@ async function exportDocxRaw(){
     ["Pantallas",S.screens.length],["Módulos",mods],["Superficie",`${n2(m2)} m²`],["Potencia máx.",watts?`${n2(watts/1000)} kW`:"—"],["Peso LED",kgT?`${n2(kgT)} kg`:"—"],["Electrónicas",A.used]]));
   body.push(new Paragraph({spacing:{before:200},children:[]}),img(mapImage("none"),900,190));
   body.push(P("Valores teóricos calculados con el consumo máximo de ficha y la capacidad nominal del procesador. Verificar con la documentación del fabricante antes del montaje.",{size:16,color:GREY,italics:true}));
+  {const ax=(m.annex||"").trim();if(ax){body.push(P("IMPORTANTE: este montaje tiene información especial · ver el anexo",{bold:true,color:"C62828"}),PB(),H1("Anexo · información importante del montaje"),...ax.split(/\n/).map(l=>P(l,{size:24})))}}
   // resumen
   body.push(PB(),H1("Resumen y pantallas"),img(mapImage("none"),900,250));
   body.push(kvTable([["Lienzo de salida",`${S.stage.w} × ${S.stage.h} px`],["Zona ocupada",`${maxX-minX} × ${maxY-minY} px desde ${minX},${minY}`],["Pantallas",S.screens.length],["Módulos",mods],["Superficie LED",`${n2(m2)} m²`],
@@ -3211,7 +3222,7 @@ function qBuild(P){
     if((a.feed==="std"||a.ad==="yes")&&a.w){E.inW=a.w;E.inH=a.h}
     if(a.src||a.con){E.ins=E.ins||[];if(!E.ins.some(q=>q.use||q.src))E.ins=[{use:a.con,src:a.src?(a.src+(a.w?` · ${a.w}×${a.h}`:"")):(a.w?`${a.w}×${a.h}`:"")}]}});
   if(a.src)rememberSrc(a.src);
-  [["mProject","project"],["mPlace","place"],["mDate","date"],["mResp","resp"],["mVer","ver"]].forEach(([id,k])=>{const el=$(id);if(el)el.value=S.meta[k]||""});
+  [["mProject","project"],["mPlace","place"],["mDate","date"],["mResp","resp"],["mVer","ver"],["mAnnex","annex"]].forEach(([id,k])=>{const el=$(id);if(el)el.value=S.meta[k]||""});
   syncStage();syncOpts();commit();fit();
   const A=assign();toast(`Creado: ${P.screens.length} pantalla${P.screens.length===1?"":"s"} · ${A.elecs.filter(x=>x.screens.length).map(x=>short(x.spec.n)).join(", ")}`);
 }
