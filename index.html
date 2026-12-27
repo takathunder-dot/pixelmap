@@ -667,7 +667,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <h3>Mosaico · repartir en varias electrónicas</h3>
 <p>Divide una pantalla en partes (vertical u horizontal) y crea una electrónica nueva para cada parte («nombre · parte N»). Puedes elegir qué parte se lleva la columna sobrante, ajustar tamaños y volver a unirla.</p>
 <h3>Pantalla compuesta · franja de otro módulo</h3>
-<p>Añade una franja de otro módulo arriba, abajo o a los lados (por ejemplo una banda de P4.8 sobre una P2.6). Cada franja va por sus propias bocas y líneas; el conjunto se mueve junto.</p></details>
+<p>Añade una franja de otro módulo arriba, abajo o a los lados (por ejemplo una banda de P4.8 sobre una P2.6, o una fila de Yestech P4.8 bajo cinco de Digiled P4.8). Se puede elegir cualquier módulo de la biblioteca menos el de la propia pantalla, aunque tenga la misma medida y resolución. Cada franja va por sus propias bocas y líneas; el conjunto se mueve junto.</p></details>
 
 <details><summary>Lienzo y dibujo · mover pantallas</summary>
 <ul>
@@ -2133,7 +2133,8 @@ function bandBox(s){
     const wmm=parts.map(p=>p.cols*p.cw),wpx=parts.map(p=>W(p)),vert=parts.every(p=>p.x===parts[0].x);
     const okmm=new Set(vert?wmm:parts.map(p=>p.rows*p.ch)).size===1,okpx=new Set(vert?wpx:parts.map(p=>H(p))).size===1;
     head=`<div class="mosline"><span class="badge cmp">COMPUESTA ${i+1}/${parts.length}</span><span>de «${esc(s.cmp.base)}» · ${esc(s.pn||"")}</span>${okmm?"":`<span class="warn">las franjas no miden igual</span>`}${okpx||!okmm?"":`<span class="warn">distinta resolución de ${vert?"ancho":"alto"}</span>`}</div>`}
-  const opts=LIB.filter(p=>!(p.x===s.rx&&p.y===s.ry&&p.w===s.cw&&p.h===s.ch)).map(p=>`<option value="${p.id}">${esc(pLabel(p))}</option>`).join("");
+  // cualquier módulo de la biblioteca menos el de esta pantalla (p. ej. una franja de Yestech P4.8 bajo una de Digiled P4.8: misma medida y resolución, pero otro módulo)
+  const opts=LIB.filter(p=>p.id!==s.mid).map(p=>`<option value="${p.id}">${esc(pLabel(p))}</option>`).join("");
   return head+`<details class="wire bandd" data-id="${s.id}"${openBand.has(s.id)?" open":""}><summary>Pantalla compuesta · añadir franja de otro módulo</summary>
     <div class="wgrid">
       <label class="full">Módulo de la franja<select data-b="mid">${opts}</select></label>
