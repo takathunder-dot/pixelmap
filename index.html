@@ -657,6 +657,7 @@ table.pt td:nth-child(3),table.pt th:nth-child(3){text-align:left;white-space:no
 <h3>Cableado de esta pantalla</h3>
 <ul>
 <li><b>Recorrido propio</b> de datos o de corriente distinto del general (16 patrones como en NovaStar).</li>
+<li><b>Máx. módulos por línea</b> (corriente) propio: el recorrido de corriente se corta tal cual, siguiendo la serpiente de una línea a la siguiente. Ejemplo: 11 de ancho, recorrido «Filas desde arriba izq., serpiente» y máximo 11 → línea 1 fila 1 desde la izquierda, línea 2 fila 2 desde el módulo 11, línea 3 fila 3 desde la izquierda… Útil con los P4.8, que no admiten más de 20 módulos por circuito (con 21 salta el diferencial de 30 mA).</li>
 <li><b>Máx. módulos por boca / por línea</b>: un número exacto, como en NovaStar. Ejemplo: 30 módulos con máximo 20 → 20 + 10 en la misma dirección.</li>
 <li><b>Cablear como una sola pantalla con…</b>: varias pantallas del mismo módulo se cablean como si fueran una (por ejemplo una C que pasa de un volado al otro). El paso entre ellas es un puente normal, no un salto. Se hace también seleccionando varias y pulsando <b>Unir cableado</b> en la barra del dibujo.</li>
 <li><b>La corriente continúa en…</b>: comparte una toma entre pantallas (aunque sean de módulos distintos, por ejemplo una P4.8 con un banner de suelo). La última línea de la primera pantalla sigue en la siguiente hasta llenar la línea, sumando lo que pesa cada módulo frente a su máximo (10 de un módulo con máximo 20 = media línea). Si los conectores son distintos, el material pide un adaptador. Pon los metros del cable de corriente entre pantallas.</li>
@@ -809,14 +810,15 @@ const PC={
 };
 const pcOpts=v=>Object.entries(PC).map(([k,p])=>`<option value="${k}"${(v||"")===k?" selected":""}>${p.n}</option>`).join("");
 const YES_NOTE="Yestech (manual MG6S/MG7S): eslingas verticales (85–95° con la barra) y todas igual de tensas · barras de volado al tresbolillo (cada una coge medio módulo de cada lado) · menos de 8 módulos de alto: 2 conectores C entre módulos; desde 8 (4 m): chapas de unión entre módulos y con la barra · máx. 20 módulos de alto colgados (más de 12 m: consultar al fabricante).";
+const P48_NOTE="P4.8: máximo 20 módulos por circuito de corriente: con 21 o más salta el diferencial de 30 mA (por fugas), aunque en señal puedan ir más de 50.";
 const PANEL_SEED=[
   {id:"yestech-p19",n:"Yestech P1.9",w:500,h:500,x:256,y:256,wm:130,kg:5.9,kd:10,k:30,pc:"pc",stock:true,inv:"Módulo yestech p.p. 1,9 (256x256)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE},
   {id:"absen-p19",n:"Absen Indoor P1.9",w:500,h:500,x:256,y:256,wm:135,kg:9.4,kd:10,k:16,pc:"t1",stock:true,inv:"Modulo Absen p.p. 1,9 (256x256)",bumper:"Absen barra suelo/volado",baseO:"Absen barra suelo/volado",baseT:"Absen chapa fina 4 agujeros",garra:"Absen Garra",perProj:"",garraPos:"eje"},
   {id:"absen-pl25pro",n:"Absen Indoor P2.5 · Batch 1",w:500,h:500,x:200,y:200,wm:135,kg:9.4,kd:16,k:16,pc:"t1",stock:true,inv:"Módulo Absen p.p.2.5 mm (200x200pix)",bumper:"Absen barra suelo/volado",baseO:"Absen barra suelo/volado",baseT:"Absen chapa fina 4 agujeros",garra:"Absen Garra",perProj:"",garraPos:"eje"},
   {id:"yestech-p26",n:"Yestech P2.6",w:500,h:500,x:192,y:192,wm:160,kg:5.9,kd:17,k:22,stock:true,inv:"Modulo Yestech p.p 2,6mm (192x192)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE},
-  {id:"yestech-p48",n:"Yestech P4.8",w:500,h:500,x:104,y:104,wm:175,kg:7,stock:true,inv:"Módulo Yestech p.p 4,8 N mm. (104x104pix)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE},
-  {id:"yestech-p48s",n:"Yestech P4.8 suelo",w:500,h:500,x:104,y:104,wm:175,kg:7,stock:true,inv:"Módulo Yestech p.p 4,8 mm. SUELO (104x104pix)",baseO:"Yestech barra suelo",perProj:"Yestech llave apriete × 1",garraPos:"marco"},
-  {id:"digiled-p48",n:"Digiled P4.8",w:500,h:500,x:104,y:104,wm:175,kg:6.6,k:20,stock:true,inv:"Módulo Digiled p.p 4,8 mm.(104x104pix)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE},
+  {id:"yestech-p48",n:"Yestech P4.8",w:500,h:500,x:104,y:104,wm:175,kg:7,k:20,stock:true,inv:"Módulo Yestech p.p 4,8 N mm. (104x104pix)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE+" · "+P48_NOTE},
+  {id:"yestech-p48s",n:"Yestech P4.8 suelo",w:500,h:500,x:104,y:104,wm:175,kg:7,k:20,stock:true,inv:"Módulo Yestech p.p 4,8 mm. SUELO (104x104pix)",baseO:"Yestech barra suelo",perProj:"Yestech llave apriete × 1",garraPos:"marco",mNote:P48_NOTE},
+  {id:"digiled-p48",n:"Digiled P4.8",w:500,h:500,x:104,y:104,wm:175,kg:6.6,k:20,stock:true,inv:"Módulo Digiled p.p 4,8 mm.(104x104pix)",bumper:"Yestech barra de volado",baseO:"Yestech barra suelo",baseT:"Chapa fina Telesonic Yestech 0,5 m",garra:"Yestech garra yugo 8s",perProj:"Yestech llave apriete × 1",garraPos:"marco",flyMax:20,mNote:YES_NOTE+" · "+P48_NOTE},
   {id:"prolights-p26",n:"ProLights P2.6",w:500,h:500,x:192,y:192,stock:true,inv:"Módulo ProLIghts p.p.2.6 mm (192x192pix)",bumper:"Prolight barra de volado/suelo",baseO:"Prolight barra de volado/suelo",garra:"Garra Prolights",garraPos:"marco"},
   {id:"ledman-p39",n:"Ledman P3.9",w:480,h:480,x:120,y:120,kg:8.5,pc:"pc",stock:true,inv:"Módulo Ledman p.p 4 mm.",bumper:"Bumper Ledman",baseO:"Base Ledman original",baseT:"Chapa fina Telesonic Ledman 0,5 m",garra:"",perProj:"",garraPos:"marco"},
   {id:"g-p195",n:"P1.95",w:500,h:500,x:256,y:256},
@@ -917,6 +919,8 @@ function loadLib(){loadInv();
       if(/^yestech/.test(sd.id)&&(q.kg===6.6||q.kg===6.7))q.kg=sd.kg});
     PROC_SEED.forEach(sd=>{const q=PROCLIB.find(z=>z.id===sd.id);if(q&&!q.inv&&sd.inv)q.inv=sd.inv});
     try{localStorage.setItem("pixelmap-lib-ver","13")}catch(e){}saveLib()}
+  if(ver<19){["yestech-p48","yestech-p48s","digiled-p48"].forEach(id=>{const q=LIB.find(z=>z.id===id);if(!q)return;if(!(+q.k>0)||+q.k===21)q.k=20;
+    const nt=(q.mNote||"").replace(/ · P4\.8: máximo 21 módulos[^·]*$/,"").replace(/^P4\.8: máximo 21 módulos.*$/,"");q.mNote=nt.includes("20 módulos por circuito")?nt:(nt?nt+" · ":"")+P48_NOTE});try{localStorage.setItem("pixelmap-lib-ver","19")}catch(e){}saveLib()}
   if(ver<17){["yestech-p48","yestech-p48s","digiled-p48"].forEach(id=>{const q=LIB.find(z=>z.id===id);if(q&&!(+q.wm>0))q.wm=175});try{localStorage.setItem("pixelmap-lib-ver","17")}catch(e){}saveLib()}
   if(ver<16){const r5=PROCLIB.find(z=>z.id==="mctrlr5");if(r5&&!r5.side)r5.side=3840;try{localStorage.setItem("pixelmap-lib-ver","16")}catch(e){}saveLib()}
   if(ver<15){PROC_SEED.forEach(sd=>{const q=PROCLIB.find(z=>z.id===sd.id);if(q&&!q.i60&&sd.i60)q.i60=sd.i60.slice()});try{localStorage.setItem("pixelmap-lib-ver","15")}catch(e){}saveLib()}
@@ -991,6 +995,8 @@ function chunks(s,max,kind="data"){
   const size=!exact&&S.opts.full&&max>=len?Math.floor(max/len)*len:max,out=[];
   // con columnas (o filas) enteras por boca, cada boca empieza desde el mismo borde (serpiente solo dentro de la boca)
   const fp=frontPat(patOf(s,kind));
+  // corriente con máximo propio por línea: se corta el recorrido tal cual (la serpiente sigue de una línea a la siguiente: fila 1 desde la izq., fila 2 desde la der.…)
+  if(exact&&kind==="power"){for(let i=0;i<seq.length;i+=size)out.push(seq.slice(i,i+size));return out}
   if(fp.z!=="z"&&size>=len&&size%len===0){const vert=fp.d==="v",right=fp.c.endsWith("r"),bottom=fp.c.startsWith("b"),units=vert?s.cols:s.rows,k=size/len;
     // mismas bocas que llenándolas al máximo, pero repartidas por igual (6 columnas en 2 bocas → 3 + 3, no 5 + 1)
     const nP=Math.ceil(units/k),per=Array.from({length:nP},(_,i)=>Math.floor(units/nP)+(i<units%nP?1:0));
